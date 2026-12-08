@@ -11,7 +11,6 @@ REQUIRED = {
     ".sealboxignore",
     ".zero-dep.toml",
     "ARCHITECTURE.md",
-    "DEMO.md",
     "LICENSE",
     "Makefile",
     "README.md",

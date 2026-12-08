@@ -82,8 +82,6 @@ python3 sealbox.py --help
 
 ## Run the complete demo
 
-Follow [`DEMO.md`](DEMO.md).
-
 The main interactive commands are:
 
 ```bash

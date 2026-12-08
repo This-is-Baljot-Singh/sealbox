@@ -385,7 +385,6 @@ sealbox/
 ├── README.md
 ├── SECURITY.md
 ├── ARCHITECTURE.md
-├── DEMO.md
 ├── PLAYGROUND.md
 ├── STDLIB.md
 ├── LICENSE

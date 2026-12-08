@@ -21,7 +21,6 @@ required_files=(
   STDLIB.md
   SECURITY.md
   ARCHITECTURE.md
-  DEMO.md
   LICENSE
   Makefile
   build.sh
@@ -113,15 +112,6 @@ if unknown:
 print('sealbox.py: stdlib-only imports')
 PY
 
-printf '%s\n' '== isolated runtime proof =='
-"$PYTHON" -I -S build/sealbox.pyz --version
-"$PYTHON" -I -S build/sealbox.pyz verify --help >/dev/null
-echo 'isolated zipapp execution: PASS'
-
-printf '%s\n' '== scanner source proof =='
-"$PYTHON" sealbox.py scan . --fail-on-findings
-printf '%s\n' 'repository scanner proof: PASS'
-
 printf '%s\n' '== reproducible build =='
 rm -f build/sealbox.first.pyz
 "$PYTHON" build_repro.py
@@ -130,6 +120,15 @@ cp build/sealbox.pyz build/sealbox.first.pyz
 sha256sum build/sealbox.first.pyz build/sealbox.pyz
 cmp -s build/sealbox.first.pyz build/sealbox.pyz
 echo 'byte-for-byte reproducibility: PASS'
+
+printf '%s\n' '== isolated runtime proof =='
+"$PYTHON" -I -S build/sealbox.pyz --version
+"$PYTHON" -I -S build/sealbox.pyz verify --help >/dev/null
+echo 'isolated zipapp execution: PASS'
+
+printf '%s\n' '== scanner source proof =='
+"$PYTHON" sealbox.py scan . --fail-on-findings
+printf '%s\n' 'repository scanner proof: PASS'
 
 printf '%s\n' '== artifact smoke test =='
 "$PYTHON" -I -S build/sealbox.pyz --help >/dev/null
